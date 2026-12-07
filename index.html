@@ -237,8 +237,8 @@ details{padding:6px 0}
 </div></header>
 <main id="app"></main>
 <footer class="ft" id="ft"><div class="wrap">
-  <div><b style="color:var(--ink)">ProjectLink</b>　讓好點子找到對的人<br>中興大學創業管理課程專案 · 本頁為示範版本，比賽、隊伍與使用者皆為範例資料</div>
-  <div class="row" style="flex-wrap:wrap;gap:16px"><button data-go="how">使用方式</button><button data-go="help">幫助中心</button><button data-act="reset">重設示範資料</button><span>projectlinknchu@gmail.com</span><span>© 2026</span></div>
+  <div><b style="color:var(--ink)">ProjectLink</b>　讓好點子找到對的人<br>中興大學創業管理課程專案 · 校園組隊試營運中</div>
+  <div class="row" style="flex-wrap:wrap;gap:16px"><button data-go="beta">試營運登記</button><button data-go="how">使用方式</button><button data-go="help">幫助中心</button><button data-act="reset">重設本機示範資料</button><span>projectlinknchu@gmail.com</span><span>© 2026</span></div>
 </div></footer>
 <nav class="bn" id="bn" aria-label="主要導覽"></nav>
 <div class="sticky" id="sticky"></div>
@@ -323,7 +323,7 @@ function score(t,u){
 }
 const go=(v,id=null,tab=null,push=true)=>{if(push)HIST.push(R);R={v,id,tab};render();window.scrollTo(0,0)};
 const back=()=>{const p=HIST.pop();if(p){R=p;render();window.scrollTo(0,0)}else go("home",null,null,false)};
-const need=(v,id,act,arg)=>{if(S.user&&S.user.done)return true;draft.ret={v,id,act,arg};go(S.user?"onb":"login");return false};
+const need=(v,id,act,arg)=>{if(S.user&&S.user.done)return true;draft.ret={v,id,act,arg};go(S.user?"onb":"beta");return false};
 const styTxt=(sty,i)=>sty[i]==="A"?STYQ[i][2]:sty[i]==="B"?STYQ[i][4]:"未填寫";
 const fitCount=u=>u&&u.sk.length?allTeams().filter(t=>t.lead!=="me"&&!t.m.includes("me")&&score(t,u).v>=50).length:0;
 let tt;
@@ -334,11 +334,11 @@ const ICO={c:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5
 const pendingCount=()=>S.invites.filter(i=>i.st==="new").length+S.unread;
 function chrome(){
   const on=S.user&&S.user.done,pc=pendingCount();
-  const items=on?[["comps","比賽"],["foryou","推薦"],["inbox","訊息"],["me","我的"]]:[["comps","比賽"],["how","使用方式"],["help","幫助"]];
+  const items=on?[["comps","比賽"],["foryou","推薦"],["inbox","訊息"],["me","我的"]]:[["comps","範例比賽"],["beta","試營運登記"],["how","使用方式"],["help","幫助"]];
   const cur={comp:"comps",team:"foryou",chat:"inbox",review:"me",user:"foryou",newteam:"comps"}[R.v]||R.v;
   $("#nav").innerHTML=items.map(([v,l])=>`<button data-go="${v}" class="${cur===v?"on":""}" ${cur===v?'aria-current="page"':""}>${l}${v==="inbox"&&pc?`<span class="dotn">${pc>9?"9+":pc}</span>`:""}</button>`).join("");
-  const auth=["login","verify","onb"].includes(R.v);
-  $("#hdr").innerHTML=auth?"":on?`<button class="btn sec sm dsk" data-go="newteam">我要找隊友</button><button class="logo" data-go="me" aria-label="我的檔案">${av(S.user.name)}</button>`:`<button class="btn gho" data-go="login">登入</button><button class="btn pri sm dsk" data-go="login">免費註冊</button>`;
+  const auth=["login","verify","onb","beta"].includes(R.v);
+  $("#hdr").innerHTML=auth?"":on?`<button class="btn sec sm dsk" data-go="newteam">我要找隊友</button><button class="logo" data-go="me" aria-label="我的檔案">${av(S.user.name)}</button>`:`<button class="btn gho" data-go="how">了解流程</button><button class="btn pri sm dsk" data-go="beta">加入試營運</button>`;
   const ic={comps:"c",foryou:"f",inbox:"m",me:"u"};
   const showBn=on&&!["team","comp","chat","review","onb","login","verify","newteam","user"].includes(R.v);
   $("#bn").innerHTML=on?[["comps","比賽"],["foryou","推薦"],["inbox","訊息"],["me","我的"]].map(([v,l])=>`<button data-go="${v}" class="${cur===v?"on":""}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[ic[v]]}</svg>${l}${v==="inbox"&&pc?`<span class="dotn">${pc>9?"9+":pc}</span>`:""}</button>`).join(""):"";
@@ -372,32 +372,40 @@ const backB=()=>`<button class="back" data-act="back">‹ 返回</button>`;
 const V={};
 V.home=()=>{
   const ex1=TEAMS0[0],ex2=TEAMS0[2];
-  return `<div class="wrap"><section class="hero"><div><h1 class="dsp">找隊友，<br>不再只靠認識的人</h1><p class="lead">回答 3 個問題，馬上看到缺你這種專長、時間也對得上的隊伍。只限已驗證的大學生。</p><div class="row" style="flex-wrap:wrap">${S.user&&S.user.done?`<button class="btn pri lg" data-go="foryou">看推薦給我的隊伍</button>`:`<button class="btn pri lg" data-go="login">免費開始找隊友</button>`}<button class="btn gho" data-go="comps">先看看正在招募的比賽 ›</button></div><p class="small mut" style="margin-top:12px">免費 · 不需要密碼 · 約 2 分鐘</p></div>
+  return `<div class="wrap"><section class="hero"><div><div class="kick">校園組隊試營運</div><h1 class="dsp">找隊友，<br>不再只靠認識的人</h1><p class="lead">留下你的專長、投入時間與目標；試營運期間由 ProjectLink 團隊人工整理需求、協助媒合。</p><div class="row" style="flex-wrap:wrap"><button class="btn pri lg" data-go="beta">加入試營運名單</button><button class="btn gho" data-go="comps">先看看媒合範例 ›</button></div><p class="small mut" style="margin-top:12px">免費 · 約 2 分鐘 · 送出前會由你確認 email</p></div>
   <div class="hero-pic" aria-label="ProjectLink 推薦隊伍的畫面示意"><svg class="netw motif" viewBox="0 0 150 110" aria-hidden="true"><line x1="20" y1="80" x2="60" y2="40"/><line x1="60" y1="40" x2="110" y2="56"/><line x1="60" y1="40" x2="78" y2="12"/><line x1="110" y1="56" x2="136" y2="30" stroke-dasharray="3 3"/><circle cx="20" cy="80" r="6"/><circle cx="60" cy="40" r="7"/><circle cx="110" cy="56" r="6"/><circle cx="78" cy="12" r="5"/><circle class="q" cx="136" cy="30" r="6"/></svg>
   <div class="card" style="max-width:400px;position:relative"><div class="ctop"><div><div class="kick">永續創新提案賽</div><h3 class="ctitle">${ex1.name}</h3></div><div class="match"><span class="mn">86%</span><span class="ml">契合度</span></div></div><ul class="reasons"><li>你會 Python，對方正缺這項</li><li>投入時間相近：每週 4–6 小時</li><li>目標一致：認真拿獎</li></ul><div class="tags"><span class="tag need">Python</span><span class="tag need">UI/UX</span><span class="bd a">歡迎新手</span></div></div>
-  <div class="card c2" style="max-width:360px"><div class="ctop"><div><div class="kick">智慧農業黑客松</div><h3 class="ctitle">${ex2.name}</h3></div><div class="match"><span class="mn">74%</span><span class="ml">契合度</span></div></div><div class="cfoot"><div class="row" style="gap:8px"><div class="avs">${av("吳宗翰")}</div><span>1 / 4 人</span></div><span class="bd b">已驗證學生</span></div></div></div></section></div>
+  <div class="card c2" style="max-width:360px"><div class="ctop"><div><div class="kick">智慧農業黑客松</div><h3 class="ctitle">${ex2.name}</h3></div><div class="match"><span class="mn">74%</span><span class="ml">契合度範例</span></div></div><div class="cfoot"><div class="row" style="gap:8px"><div class="avs">${av("吳宗翰")}</div><span>1 / 4 人</span></div><span class="bd b">試營運示意</span></div></div></div></section></div>
   <section class="band"><div class="wrap"><div class="stats"><div class="stat"><b>86.5%</b><span class="mut">曾經需要自己找合作夥伴</span></div><div class="stat"><b>48.9%</b><span class="mut">因找不到隊友而修改原本方向</span></div><div class="stat"><b>42.2%</b><span class="mut">因找不到隊友而放棄參賽機會</span></div></div><p class="note" style="padding-bottom:24px">資料來源：本團隊問卷調查，52 份有效回覆</p></div></section>
   <section class="lsec"><div class="wrap"><div class="sect-h"><h2 class="dsp2">三步驟找到隊伍</h2><button class="btn gho" data-go="how">了解契合度怎麼算 ›</button></div><div class="steps">
-  <div class="step"><span class="n">1</span><h3 class="h3">建立檔案</h3><p class="mut">回答專長、每週時間與參賽目標 3 個問題。沒有參賽經驗也可以。</p></div>
-  <div class="step"><span class="n">2</span><h3 class="h3">選一個比賽</h3><p class="mut">每個比賽都有自己的頁面，看得到哪些隊伍缺人、缺什麼角色。</p></div>
-  <div class="step"><span class="n">3</span><h3 class="h3">雙方同意才成隊</h3><p class="mut">申請或邀請，對方接受後才開啟對話與 Line，比賽結束後互相評價。</p></div></div></div></section>
+  <div class="step"><span class="n">1</span><h3 class="h3">填寫試營運登記</h3><p class="mut">告訴我們專長、每週時間與想找的夥伴類型。沒有參賽經驗也可以。</p></div>
+  <div class="step"><span class="n">2</span><h3 class="h3">團隊人工整理</h3><p class="mut">我們會依專長、時間和目標初步篩選，確認是否有合適的需求。</p></div>
+  <div class="step"><span class="n">3</span><h3 class="h3">取得同意再介紹</h3><p class="mut">雙方都願意認識後，才會交換聯絡方式；你可以隨時撤回登記。</p></div></div></div></section>
   <section class="lsec" style="padding-top:0"><div class="wrap"><div class="sect-h"><h2 class="dsp2">正在招募的比賽</h2><button class="btn gho" data-go="comps">查看全部 ›</button></div><div class="grid">${COMPS.slice().sort((a,b)=>a.d-b.d).slice(0,3).map(compCard).join("")}</div></div></section>
-  <section class="band"><div class="wrap lsec"><h2 class="dsp2" style="margin-bottom:24px">為什麼可以信任這裡的隊友</h2><div class="steps">
-  <div class="step"><h3 class="h3">只有真的學生</h3><p class="mut">必須以 .edu.tw 學校信箱驗證才能申請、邀請與傳訊息。</p></div>
-  <div class="step"><h3 class="h3">推薦有理由</h3><p class="mut">每個契合度都列出原因：缺的技能、相近的時間、一致的目標。</p></div>
-  <div class="step"><h3 class="h3">合作留下紀錄</h3><p class="mut">比賽結束後隊友互評「合作態度」與「專業能力」，評價跟著檔案走。</p></div></div></div></section>
-  <section class="lsec"><div class="wrap"><div class="cta-end"><div><h2 class="dsp2">下一個比賽，找對的人一起做完</h2><p style="opacity:.85;margin-top:8px">免費 · 不需要密碼 · 約 2 分鐘</p></div><button class="btn lg" data-go="${S.user&&S.user.done?"foryou":"login"}">${S.user&&S.user.done?"看推薦給我的隊伍":"免費開始找隊友"}</button></div></div></section>`;
+  <section class="band"><div class="wrap lsec"><h2 class="dsp2" style="margin-bottom:24px">試營運怎麼保護你</h2><div class="steps">
+  <div class="step"><h3 class="h3">最少必要資料</h3><p class="mut">我們只詢問媒合需要的資料；不會公開你的 email 或聯絡方式。</p></div>
+  <div class="step"><h3 class="h3">介紹前先確認</h3><p class="mut">我們不會直接把你的資料交給其他同學，雙方同意後才協助建立聯繫。</p></div>
+  <div class="step"><h3 class="h3">隨時可以撤回</h3><p class="mut">寄信到 ProjectLink 信箱即可撤回登記或要求刪除本次試營運資料。</p></div></div></div></section>
+  <section class="lsec"><div class="wrap"><div class="cta-end"><div><h2 class="dsp2">下一個比賽，找對的人一起做完</h2><p style="opacity:.85;margin-top:8px">免費 · 約 2 分鐘 · 人工媒合試營運中</p></div><button class="btn lg" data-go="beta">加入試營運</button></div></div></section>`;
 };
-V.how=()=>`<div class="wrap page form" style="max-width:760px"><h1 class="dsp2">ProjectLink 怎麼運作</h1><p class="lead">兩分鐘看懂：怎麼找隊伍、契合度怎麼算、評價怎麼運作，以及如何保護自己。</p>
-<div class="sect"><h2 class="h2" style="margin-bottom:12px">1. 找隊伍的兩種方式</h2><div class="steps"><div class="step"><h3 class="h3">還沒有隊伍</h3><p class="mut">進入比賽頁，看推薦的隊伍並送出申請；或發布「我在找隊伍」，讓隊長邀請你。</p></div><div class="step"><h3 class="h3">已經有一半隊伍</h3><p class="mut">發布招募，寫清楚缺少的角色與時間，系統會推薦適合的人讓你邀請。</p></div></div></div>
+V.beta=()=>`<div class="wrap page form" style="max-width:680px">${backB()}<div class="kick">ProjectLink · 校園組隊試營運</div><h1 class="h1" style="margin-top:4px">加入試營運名單</h1><p class="lead">填完後會開啟你的 email 軟體，由你確認寄出。收到後，我們會人工整理需求；有合適對象時才會再聯絡你。</p>
+<div class="panel" style="margin-bottom:24px;background:var(--brand-soft);border-color:transparent"><b>這不是自動媒合，也不是正式帳號註冊。</b><span class="small">本次只用於校園試營運；你可隨時要求撤回或刪除資料。</span></div>
+<form id="fBeta" novalidate><div class="opt" style="grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label for="betaName">怎麼稱呼你</label><input class="inp" id="betaName" maxlength="20" autocomplete="name" placeholder="例如：小安"><p class="help" id="betaNameHelp"></p></div><div class="field"><label for="betaDept">系所／年級</label><input class="inp" id="betaDept" maxlength="40" placeholder="例如：資管二"><p class="help" id="betaDeptHelp"></p></div></div>
+<div class="field"><label for="betaEmail">中興大學校務信箱</label><input class="inp" id="betaEmail" type="email" autocomplete="email" placeholder="name@smail.nchu.edu.tw"><p class="help" id="betaEmailHelp">我們只會用於本次媒合聯絡，不會公開給其他同學。</p></div>
+<div class="field"><label for="betaSkills">你想負責什麼</label><input class="inp" id="betaSkills" maxlength="120" placeholder="例如：企劃、Python、UI/UX、行銷"><p class="help" id="betaSkillsHelp">用逗號分開即可；還在學也可以填想嘗試的項目。</p></div>
+<div class="opt" style="grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label for="betaHours">每週可投入時間</label><select class="inp" id="betaHours">${Object.entries(HRL).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div><div class="field"><label for="betaGoal">這次想找什麼</label><select class="inp" id="betaGoal"><option value="找隊友參加比賽／專案">找隊友參加比賽／專案</option><option value="已有隊伍，想找成員">已有隊伍，想找成員</option><option value="先認識可能的合作夥伴">先認識可能的合作夥伴</option></select></div></div>
+<div class="field"><label for="betaNote">補充說明（選填）</label><textarea class="inp" id="betaNote" maxlength="300" placeholder="例如：想參加的比賽、希望的隊伍角色，或不能配合的時間。"></textarea></div>
+<label class="row small" style="align-items:flex-start"><input id="betaConsent" type="checkbox" style="margin-top:5px"><span>我同意 ProjectLink 僅為本次校園試營運處理以上資料，並可透過 email 要求撤回或刪除。</span></label><p class="help" id="betaConsentHelp" style="margin-top:8px"></p><button class="btn pri lg blk" style="margin-top:16px">準備登記 email</button></form></div>`;
+V.how=()=>`<div class="wrap page form" style="max-width:760px"><h1 class="dsp2">ProjectLink 怎麼運作</h1><p class="lead">目前是校園試營運：先蒐集真實需求，再由團隊人工協助介紹合適的合作夥伴。</p>
+<div class="sect"><h2 class="h2" style="margin-bottom:12px">1. 先留下你想找的人</h2><div class="steps"><div class="step"><h3 class="h3">還沒有隊伍</h3><p class="mut">填寫專長、可投入時間與參賽目標；也可在備註寫下想參加的比賽。</p></div><div class="step"><h3 class="h3">已經有一半隊伍</h3><p class="mut">告訴我們現有成員、缺少的角色與時間，我們會人工整理適合的人選。</p></div></div></div>
 <div class="sect"><h2 class="h2" style="margin-bottom:8px">2. 契合度怎麼算</h2><p class="mut" style="margin-bottom:16px">由四個條件加權計算，低於 50% 的組合不會出現在推薦中。</p><div class="bars">${[["技能互補",40],["投入時間",25],["參賽目標",20],["合作習慣",15]].map(([l,v])=>`<div class="bar"><span>${l}</span><i style="width:${v*2.2}%"></i><span class="num">${v}%</span></div>`).join("")}</div></div>
-<div class="sect"><h2 class="h2" style="margin-bottom:8px">3. 評價規則</h2><p class="mut">只有一起完成比賽的隊友能互相評價，分「合作態度」與「專業能力」兩項，各 1–5 分。檔案上只顯示平均分數與評價人數，不顯示個別評語。</p></div>
-<div class="sect"><h2 class="h2" style="margin-bottom:8px">4. 保護自己</h2><ul class="mut" style="padding-left:20px;margin:0;display:grid;gap:6px"><li>雙方接受後才會看到對方的 Line ID。</li><li>平台上不會有任何付費招募，遇到要求付款請直接檢舉。</li><li>第一次見面建議約在校內公共空間。</li><li>每個檔案與對話都有「檢舉」與「封鎖」。</li></ul></div>
-<div class="sect"><button class="btn pri lg" data-go="${S.user&&S.user.done?"foryou":"login"}">${S.user&&S.user.done?"看推薦給我的隊伍":"免費開始找隊友"}</button></div></div>`;
+<div class="sect"><h2 class="h2" style="margin-bottom:8px">3. 正式功能開發中</h2><p class="mut">帳號驗證、即時訊息、接受邀請與互評，目前都還是互動原型，不會在試營運階段自動執行。</p></div>
+<div class="sect"><h2 class="h2" style="margin-bottom:8px">4. 保護自己</h2><ul class="mut" style="padding-left:20px;margin:0;display:grid;gap:6px"><li>我們不會直接公開你的 email 或聯絡方式。</li><li>雙方都願意認識後，才會協助建立聯繫。</li><li>第一次見面建議約在校內公共空間。</li><li>不會收取任何媒合或招募費用。</li></ul></div>
+<div class="sect"><button class="btn pri lg" data-go="beta">加入試營運名單</button></div></div>`;
 V.comps=()=>{
   const cat=draft.cat||"全部",q=(draft.q||"").trim();
   const list=COMPS.filter(c=>(cat==="全部"||c.cat===cat)&&(!q||c.name.includes(q)||c.org.includes(q))).sort((a,b)=>a.d-b.d);
-  return `<div class="wrap page"><h1 class="h1">比賽</h1><p class="mut" style="margin:4px 0 20px">依截止日排序，點進比賽查看正在招募的隊伍。</p>
+  return `<div class="wrap page"><h1 class="h1">媒合範例</h1><p class="mut" style="margin:4px 0 20px">以下比賽、隊伍與使用者皆為介面範例；試營運登記請回到首頁填寫表單。</p>
   <input class="inp" id="q" type="search" placeholder="搜尋比賽或主辦單位" value="${esc(q)}" style="max-width:420px;margin-bottom:12px" aria-label="搜尋比賽">
   <div class="chips" role="group" aria-label="類別">${CATS.map(c=>`<button class="tag ${c===cat?"on":""}" data-act="cat" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join("")}</div>
   <div class="grid" style="margin-top:20px">${list.map(compCard).join("")||""}</div>${list.length?"":empty("沒有符合的比賽","換個關鍵字或類別試試看。",`<button class="btn sec" data-act="cat" data-c="全部">清除篩選</button>`)}</div>`;
@@ -412,7 +420,7 @@ V.comp=()=>{
   $("#sticky").innerHTML=myPost?`<button class="btn pri lg" style="flex:1" data-go="team" data-id="${myPost.id}">查看我的招募</button>`:`<button class="btn sec lg" data-go="newteam" data-id="${c.id}">我要找人</button><button class="btn ${seeking?"sec":"pri"} lg" style="flex:1" data-act="seek" data-c="${c.id}">${seeking?"✓ 隊長可以邀請你":"讓隊長來邀請我"}</button>`;
   $("#sticky").classList.add("show");
   return `<div class="wrap page">${backB()}<div class="split"><div><div class="row" style="margin-bottom:12px"><div class="org">${esc(c.org[0])}</div><div class="kick">${esc(c.org)} · ${esc(c.cat)}</div></div><h1 class="h1">${esc(c.name)}</h1><div class="meta mob" style="margin-top:8px">${ddl(c)}<span>截止 ${md(dl(c.d))}</span><span>${esc(c.size)}</span></div><p style="margin-top:12px;max-width:640px">${esc(c.desc)}</p><p class="note" style="margin-top:8px">報名辦法以主辦單位公告為準。</p>
-  <div class="sect"><div class="sect-h"><h2 class="h2">正在招募的隊伍 <span class="mut num">${ts.length}</span></h2>${me?"":`<button class="btn gho sm" data-go="login">看我跟哪隊最合 ›</button>`}</div><div class="grid">${ts.map(x=>teamCard(x.t,false)).join("")}</div></div>
+  <div class="sect"><div class="sect-h"><h2 class="h2">正在招募的隊伍 <span class="mut num">${ts.length}</span></h2>${me?"":`<button class="btn gho sm" data-go="beta">加入試營運 ›</button>`}</div><div class="grid">${ts.map(x=>teamCard(x.t,false)).join("")}</div></div>
   <div class="sect" id="people"><div class="sect-h"><h2 class="h2">${myPost?"推薦你邀請的人":"正在找隊伍的人"} <span class="mut num">${seekers.length+(seeking?1:0)}</span></h2></div>${seekers.length?`<div class="grid">${seekers.map(p=>personCard(p,myPost)).join("")}</div>`:empty("目前沒有人在找隊伍","按「讓隊長來邀請我」，你就會出現在這裡。")}${seeking?`<p class="small mut" style="margin-top:12px">你也在這份名單中，隊長可以直接邀請你。</p>`:""}</div></div>
   <aside class="aside dsk"><div class="panel"><dl class="sunk"><div><dt>截止日</dt><dd class="num">${md(dl(c.d))}</dd></div><div><dt>剩餘</dt><dd class="num">${c.d} 天</dd></div><div><dt>隊伍人數</dt><dd>${esc(c.size)}</dd></div><div><dt>類別</dt><dd>${esc(c.cat)}</dd></div></dl><div class="dsk" style="display:grid;gap:8px">${acts}</div><p class="small mut">${myPost?"下方是依契合度排序的推薦人選，點「邀請加入」即可。":"不想一隊一隊申請？按「讓隊長來邀請我」，隊長就能直接邀請你。"}</p></div></aside></div></div>`;
 };
@@ -436,7 +444,7 @@ V.team=()=>{
 V.user=()=>{
   const p=per(R.id),my=S.teams[S.teams.length-1];
   const inv=my&&S.invites.find(i=>i.out&&i.p===p.id&&i.t===my.id);
-  return `<div class="wrap page form">${backB()}<div class="row" style="gap:16px">${av(p.name,"av lgav")}<div><h1 class="h1">${esc(p.name)}</h1><div class="mut">${esc(p.dept)} · ${esc(p.yr)} <span class="bd b">已驗證學生</span></div></div></div>
+  return `<div class="wrap page form">${backB()}<div class="row" style="gap:16px">${av(p.name,"av lgav")}<div><h1 class="h1">${esc(p.name)}</h1><div class="mut">${esc(p.dept)} · ${esc(p.yr)} <span class="bd b">範例檔案</span></div></div></div>
   <p style="margin-top:20px">${esc(p.bio)}</p>
   <dl class="sunk" style="margin-top:20px"><div><dt>合作態度</dt><dd class="num">${p.rn?p.rc.toFixed(1)+" / 5":"尚無評價"}</dd></div><div><dt>專業能力</dt><dd class="num">${p.rn?p.rp.toFixed(1)+" / 5":"尚無評價"}</dd></div><div><dt>完成比賽</dt><dd class="num">${p.done} 場（${p.rn} 則評價）</dd></div><div><dt>每週投入</dt><dd>${HRL[p.h].replace("每週 ","")}</dd></div><div><dt>目標</dt><dd>${GOAL[p.goal]}</dd></div></dl>
   <div class="sect" style="margin-top:24px"><h2 class="h3" style="margin-bottom:12px">專長</h2><div class="tags">${p.sk.map(s=>`<span class="tag" style="cursor:default">${esc(s)}</span>`).join("")}</div></div>
@@ -533,9 +541,9 @@ ${[["誰可以使用？","擁有 .edu.tw 學校信箱的大專院校學生。目
 <div class="sect panel"><h2 class="h3">檢舉或回報問題</h2><div class="field" style="margin:0"><label for="hr1">類型</label><select class="inp" id="hr1"><option>冒用身分 / 假帳號</option><option>騷擾或不當言論</option><option>要求付費</option><option>中途失聯</option><option>網站問題或建議</option></select></div><div class="field" style="margin:0"><label for="hr2">說明</label><textarea class="inp" id="hr2" placeholder="發生了什麼事？若是使用者，請寫下對方名稱。"></textarea><p class="help" id="hrh"></p></div><div><button class="btn pri" data-act="helpsend">送出</button></div></div></div>`;
 function render(){
   $("#sticky").classList.remove("show");$("#sticky").innerHTML="";
-  if(["foryou","inbox","me","chat","review"].includes(R.v)&&!(S.user&&S.user.done)){draft.ret={v:R.v,id:R.id};R={v:S.user?"onb":"login"}}
-  if(R.v==="verify"&&!S.code)R={v:"login"};
-  if(R.v==="onb"&&!S.user)R={v:"login"};
+  if(["foryou","inbox","me","chat","review"].includes(R.v)&&!(S.user&&S.user.done)){draft.ret={v:R.v,id:R.id};R={v:S.user?"onb":"beta"}}
+  if(R.v==="verify"&&!S.code)R={v:"beta"};
+  if(R.v==="onb"&&!S.user)R={v:"beta"};
   $("#app").innerHTML=(V[R.v]||V.home)();
   chrome();
   const cl=$("#chatlog");if(cl)cl.scrollIntoView({block:"end"});
@@ -620,6 +628,25 @@ function readOnb(){const u=S.user;if(!u)return;const g=id=>document.getElementBy
   if(g("nm"))u.name=g("nm").value.trim();if(g("dp"))u.dept=g("dp").value;if(g("yr"))u.yr=g("yr").value;if(g("hr"))u.h=g("hr").value;if(g("ln"))u.line=g("ln").value.trim()}
 function readNt(){const d=draft.nt,g=id=>document.getElementById(id);if(!d)return;d.c=g("ntc").value;d.name=g("ntn").value;d.idea=g("nti").value;d.n=g("ntm").value;d.h=g("nth").value;d.nb=g("ntnb").checked}
 document.addEventListener("submit",e=>{e.preventDefault();
+  if(e.target.id==="fBeta"){
+    const get=id=>document.getElementById(id),name=get("betaName").value.trim(),dept=get("betaDept").value.trim(),email=get("betaEmail").value.trim(),skills=get("betaSkills").value.trim(),hours=get("betaHours").value,goal=get("betaGoal").value,note=get("betaNote").value.trim(),consent=get("betaConsent").checked;
+    const clear=id=>{const input=get(id);input.classList.remove("err");};
+    ["betaName","betaDept","betaEmail","betaSkills"].forEach(clear);get("betaConsentHelp").textContent="";
+    let bad=false;
+    const err=(id,msg)=>{get(id).classList.add("err");const help=get(id+"Help");if(help){help.textContent=msg;help.className="help err"}bad=true};
+    if(!name)err("betaName","請填寫稱呼，方便我們回覆你。");
+    if(!dept)err("betaDept","請填寫系所與年級。");
+    if(!/^[^\s@]+@(smail\.)?nchu\.edu\.tw$/i.test(email))err("betaEmail","請使用 @nchu.edu.tw 或 @smail.nchu.edu.tw 信箱。");
+    if(!skills)err("betaSkills","請至少寫下一項你會或想嘗試的技能。");
+    if(!consent){get("betaConsentHelp").textContent="請先同意本次試營運資料使用方式。";get("betaConsentHelp").className="help err";bad=true}
+    if(bad)return;
+    const body=["ProjectLink 校園組隊試營運登記","","稱呼："+name,"系所／年級："+dept,"校務信箱："+email,"專長／想嘗試："+skills,"每週可投入："+HRL[hours],"需求："+goal,"補充："+(note||"無"),"","我同意僅為本次試營運處理以上資料：是"].join("\n");
+    const mailto="mailto:projectlinknchu@gmail.com?subject="+encodeURIComponent("[ProjectLink 試營運] "+name+" 的登記")+"&body="+encodeURIComponent(body);
+    try{navigator.clipboard.writeText(body)}catch(x){}
+    window.location.href=mailto;
+    const help=get("betaConsentHelp");help.textContent="已開啟 email 軟體，請確認內容後自行寄出；我們也已把內容複製到剪貼簿。";help.className="help";
+    return;
+  }
   if(e.target.id==="fLogin"){const v=$("#email").value.trim();
     if(!/^[^\s@]+@[^\s@]+\.edu\.tw$/i.test(v)){$("#email").classList.add("err");const h=$("#eh");h.textContent="請使用 .edu.tw 結尾的學校信箱。";h.className="help err";$("#email").focus();return}
     S.pendingEmail=v;S.code=String(Math.floor(100000+Math.random()*900000));save();go("verify")}
