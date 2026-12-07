@@ -4,6 +4,11 @@
 
 國立中興大學「創業管理」課程專案。
 
+> **目前階段：校園試營運（Beta）**
+> 我們現在要驗證的不是「App 好不好看」，而是「學生是否真的需要更容易找到合適隊友的方法」。目前由團隊人工整理登記與協助介紹，還不是自動媒合服務。
+
+想快速知道專案現在能做什麼、還不能做什麼，以及本週要完成什麼，請看 [PROJECT_STATUS.md](PROJECT_STATUS.md)。
+
 ## 內容
 
 | 路徑 | 說明 |
@@ -11,6 +16,7 @@
 | `index.html` | 可直接開啟的 MVP（單一檔案，繁體中文介面，手機優先） |
 | `design-system/` | 設計系統：tokens、品牌規範（8 個章節）、元件預覽 |
 | `OPERATIONS.md` | 試營運收件、人工媒合與上線檢查表 |
+| `PROJECT_STATUS.md` | 對組員、老師與測試者的目前狀態、範圍與下一步說明 |
 
 ## 本機執行
 
@@ -32,4 +38,4 @@
 
 ## 部署
 
-可用 GitHub Pages 發布：Settings → Pages → Source 選 `main` 分支根目錄。發布後請完成 `OPERATIONS.md` 的上線前檢查；GitHub Pages 管理權限需由 repository 管理員啟用。
+已使用 GitHub Pages 發布。每次推送到 `main` 後，GitHub Pages 會重新部署；發布後請完成 `OPERATIONS.md` 的上線前檢查，並以手機實測公開網址。
