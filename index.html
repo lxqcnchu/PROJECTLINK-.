@@ -388,7 +388,7 @@ V.home=()=>{
   <div class="step"><h3 class="h3">隨時可以撤回</h3><p class="mut">寄信到 ProjectLink 信箱即可撤回登記或要求刪除本次試營運資料。</p></div></div></div></section>
   <section class="lsec"><div class="wrap"><div class="cta-end"><div><h2 class="dsp2">下一個比賽，找對的人一起做完</h2><p style="opacity:.85;margin-top:8px">免費 · 約 2 分鐘 · 人工媒合試營運中</p></div><button class="btn lg" data-go="beta">加入試營運</button></div></div></section>`;
 };
-V.beta=()=>`<div class="wrap page form" style="max-width:680px">${backB()}<div class="kick">ProjectLink · 校園組隊試營運</div><h1 class="h1" style="margin-top:4px">加入試營運名單</h1><p class="lead">填完後會開啟你的 email 軟體，由你確認寄出。收到後，我們會人工整理需求；有合適對象時才會再聯絡你。</p>
+V.beta=()=>`<div class="wrap page form" style="max-width:680px">${backB()}<div class="kick">ProjectLink · 校園組隊試營運</div><h1 class="h1" style="margin-top:4px">加入試營運名單</h1><p class="lead">填完後可選擇 Gmail、預設信箱或複製內容；由你確認後自行寄出。收到後，我們會人工整理需求；有合適對象時才會再聯絡你。</p>
 <div class="panel" style="margin-bottom:24px;background:var(--brand-soft);border-color:transparent"><b>這不是自動媒合，也不是正式帳號註冊。</b><span class="small">本次只用於校園試營運；你可隨時要求撤回或刪除資料。</span></div>
 <form id="fBeta" novalidate><div class="opt" style="grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label for="betaName">怎麼稱呼你</label><input class="inp" id="betaName" maxlength="20" autocomplete="name" placeholder="例如：小安"><p class="help" id="betaNameHelp"></p></div><div class="field"><label for="betaDept">系所／年級</label><input class="inp" id="betaDept" maxlength="40" placeholder="例如：資管二"><p class="help" id="betaDeptHelp"></p></div></div>
 <div class="field"><label for="betaEmail">中興大學校務信箱</label><input class="inp" id="betaEmail" type="email" autocomplete="email" placeholder="name@smail.nchu.edu.tw"><p class="help" id="betaEmailHelp">我們只會用於本次媒合聯絡，不會公開給其他同學。</p></div>
@@ -396,6 +396,7 @@ V.beta=()=>`<div class="wrap page form" style="max-width:680px">${backB()}<div c
 <div class="opt" style="grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label for="betaHours">每週可投入時間</label><select class="inp" id="betaHours">${Object.entries(HRL).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div><div class="field"><label for="betaGoal">這次想找什麼</label><select class="inp" id="betaGoal"><option value="找隊友參加比賽／專案">找隊友參加比賽／專案</option><option value="已有隊伍，想找成員">已有隊伍，想找成員</option><option value="先認識可能的合作夥伴">先認識可能的合作夥伴</option></select></div></div>
 <div class="field"><label for="betaNote">補充說明（選填）</label><textarea class="inp" id="betaNote" maxlength="300" placeholder="例如：想參加的比賽、希望的隊伍角色，或不能配合的時間。"></textarea></div>
 <label class="row small" style="align-items:flex-start"><input id="betaConsent" type="checkbox" style="margin-top:5px"><span>我同意 ProjectLink 僅為本次校園試營運處理以上資料，並可透過 email 要求撤回或刪除。</span></label><p class="help" id="betaConsentHelp" style="margin-top:8px"></p><button class="btn pri lg blk" style="margin-top:16px">準備登記 email</button></form></div>`;
+V.betaMail=()=>{const d=draft.betaMail;if(!d)return V.beta();const gmail="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(d.to)+"&su="+encodeURIComponent(d.subject)+"&body="+encodeURIComponent(d.body);return `<div class="wrap page form" style="max-width:680px">${backB()}<div class="kick">最後一步 · 試營運登記</div><h1 class="h1" style="margin-top:4px">請確認並寄出 email</h1><p class="lead">我們不會自動替你寄信。請選一種方式開啟信件，確認內容後再自行寄出。</p><div class="panel" style="display:grid;gap:12px"><div><b>收件人</b><div class="small mut" style="margin-top:4px">${esc(d.to)}</div></div><div><b>主旨</b><div class="small mut" style="margin-top:4px">${esc(d.subject)}</div></div><div class="row" style="flex-wrap:wrap"><a class="btn pri" href="${esc(gmail)}" target="_blank" rel="noopener">用 Gmail 開啟</a><a class="btn sec" href="${esc(d.mailto)}">用預設信箱開啟</a><button class="btn gho" data-act="betaCopy">複製信件內容</button></div><p class="help" id="betaMailHelp">若按鈕沒有反應，請按「複製信件內容」，自行開啟信箱並貼上。寄出後才算完成登記。</p></div><div class="field" style="margin-top:20px"><label for="betaMailPreview">信件內容預覽</label><textarea class="inp" id="betaMailPreview" readonly style="min-height:240px">${esc(d.body)}</textarea></div></div>`};
 V.how=()=>`<div class="wrap page form" style="max-width:760px"><h1 class="dsp2">ProjectLink 怎麼運作</h1><p class="lead">目前是校園試營運：先蒐集真實需求，再由團隊人工協助介紹合適的合作夥伴。</p>
 <div class="sect"><h2 class="h2" style="margin-bottom:12px">1. 先留下你想找的人</h2><div class="steps"><div class="step"><h3 class="h3">還沒有隊伍</h3><p class="mut">填寫專長、可投入時間與參賽目標；也可在備註寫下想參加的比賽。</p></div><div class="step"><h3 class="h3">已經有一半隊伍</h3><p class="mut">告訴我們現有成員、缺少的角色與時間，我們會人工整理適合的人選。</p></div></div></div>
 <div class="sect"><h2 class="h2" style="margin-bottom:8px">2. 契合度怎麼算</h2><p class="mut" style="margin-bottom:16px">由四個條件加權計算，低於 50% 的組合不會出現在推薦中。</p><div class="bars">${[["技能互補",40],["投入時間",25],["參賽目標",20],["合作習慣",15]].map(([l,v])=>`<div class="bar"><span>${l}</span><i style="width:${v*2.2}%"></i><span class="num">${v}%</span></div>`).join("")}</div></div>
@@ -571,6 +572,7 @@ document.addEventListener("click",e=>{
   const a=e.target.closest("[data-act]");if(!a)return;const act=a.dataset.act;
   if(act==="back")return back();
   if(act==="reset"){try{localStorage.removeItem(KEY)}catch(x){}location.reload();return}
+  if(act==="betaCopy"){const d=draft.betaMail;if(!d)return;const done=()=>{const h=$("#betaMailHelp");if(h){h.textContent="已複製。請自行開啟信箱，貼上內容後確認寄出。";h.className="help"}};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(d.body).then(done,()=>toast("無法自動複製，請從下方文字框手動複製。"))}else toast("請從下方文字框手動複製。");return}
   if(act==="cat"){draft.cat=a.dataset.c;if(a.dataset.c==="全部")draft.q="";return render()}
   if(act==="resend"){S.code=String(Math.floor(100000+Math.random()*900000));save();render();return toast("已重新寄送驗證碼")}
   if(act==="seek"){if(!need("comp",a.dataset.c,"seek",a.dataset.c))return;const c=a.dataset.c;S.seek[c]=!S.seek[c];save();render();
@@ -641,11 +643,9 @@ document.addEventListener("submit",e=>{e.preventDefault();
     if(!consent){get("betaConsentHelp").textContent="請先同意本次試營運資料使用方式。";get("betaConsentHelp").className="help err";bad=true}
     if(bad)return;
     const body=["ProjectLink 校園組隊試營運登記","","稱呼："+name,"系所／年級："+dept,"校務信箱："+email,"專長／想嘗試："+skills,"每週可投入："+HRL[hours],"需求："+goal,"補充："+(note||"無"),"","我同意僅為本次試營運處理以上資料：是"].join("\n");
-    const mailto="mailto:projectlinknchu@gmail.com?subject="+encodeURIComponent("[ProjectLink 試營運] "+name+" 的登記")+"&body="+encodeURIComponent(body);
-    try{navigator.clipboard.writeText(body)}catch(x){}
-    window.location.href=mailto;
-    const help=get("betaConsentHelp");help.textContent="已開啟 email 軟體，請確認內容後自行寄出；我們也已把內容複製到剪貼簿。";help.className="help";
-    return;
+    const subject="[ProjectLink 試營運] "+name+" 的登記",to="projectlinknchu@gmail.com";
+    draft.betaMail={to,subject,body,mailto:"mailto:"+to+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body)};
+    return go("betaMail");
   }
   if(e.target.id==="fLogin"){const v=$("#email").value.trim();
     if(!/^[^\s@]+@[^\s@]+\.edu\.tw$/i.test(v)){$("#email").classList.add("err");const h=$("#eh");h.textContent="請使用 .edu.tw 結尾的學校信箱。";h.className="help err";$("#email").focus();return}
